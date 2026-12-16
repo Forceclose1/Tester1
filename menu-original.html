@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Praktik - Aam Rudi Yanto</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .title-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      border-top: 4px solid #93c5fd;
+      border-radius: 12px;
+      padding: 0.85rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(4px);
+    }
+
+    .title-label {
+      font-size: clamp(0.72rem, 2vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      background: rgba(15, 23, 42, 0.35);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    header h1 {
+      font-size: clamp(1.35rem, 4vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    header p {
+      font-size: clamp(0.92rem, 2.5vw, 1.02rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 58ch;
+      margin: 0 auto;
+    }
+
+    nav {
+      background-color: var(--primary-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.3rem 0.5rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      border-bottom-color: #93c5fd;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 1.75rem auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 10px 25px -8px rgba(15, 23, 42, 0.1);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .card h2 {
+      font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 44ch;
+      line-height: 1.65;
+    }
+
+    .card-divider {
+      width: 56px;
+      height: 3px;
+      border-radius: 999px;
+      background-color: #dbeafe;
+      margin: 1.15rem 0 0.25rem;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.25rem;
+      padding: 0.72rem 1.65rem;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background-color: var(--accent-hover);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.3);
+    }
+
+    .btn-link:active {
+      transform: scale(0.98);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      background-color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      header {
+        padding: 2.75rem 1.5rem;
+      }
+
+      .title-box {
+        padding: 1rem 1.85rem;
+      }
+
+      main {
+        margin: 2.25rem auto;
+      }
+
+      .card {
+        padding: 2.35rem 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-box">
+        <span class="title-label">PROFOLIO PRAKTIK</span>
+        <h1>AAM RUDI YANTO</h1>
+      </div>
+      <p>
+        Perkenalkan nama saya Aam Rudi Yanto, saya sebagai murid SMK NEGERI 1
+        BRONDONG, saya memilih jurusan TKJ dan dibawah ini adalah praktik yg pernah ku
+        kerjakan
+      </p>
+    </div>
+  </header>
+
+  <nav aria-label="Navigasi utama">
+    <a href="#tentang">Tentang</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+
+  <main>
+    <section id="tentang" class="card">
+      <span class="card-badge">Portofolio TKJ</span>
+      <h2>PRAKTIKUM YG PERNAH DI KERJAKAN</h2>
+      <p>
+        Lihat kumpulan hasil praktik jurusan TKJ yang telah saya kerjakan pada halaman proyek.
+      </p>
+      <div class="card-divider" aria-hidden="true"></div>
+      <a href="project.html" class="btn-link">Lihat Project</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Nama Proyek Anda. Semua hak cipta dilindungi.</p>
+  </footer>
+</body>
+</html>

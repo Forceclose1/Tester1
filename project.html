@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Praktik TKJ - Aam Rudi Yanto</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      padding: 0.85rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .back-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .back-btn:active {
+      transform: scale(0.98);
+    }
+
+    .topbar-title {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .section-top {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-top h1 {
+      font-size: clamp(1.2rem, 3.4vw, 1.5rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-top p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 56ch;
+      margin: 0 auto 1.15rem;
+    }
+
+    .filter-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background-color: #f8fafc;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.45rem;
+      box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+      border-color: #cbd5e1;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .project-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .project-card h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .project-meta {
+      list-style: none;
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .project-meta strong {
+      color: var(--text-main);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .detail-btn {
+      padding: 0.45rem 0.95rem;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .detail-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background-color: #f8fafc;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      line-height: 1.25;
+      overflow: hidden;
+      display: block;
+    }
+
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-gallery figure {
+      margin: 0;
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .modal-gallery img {
+      width: 100%;
+      height: 86px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-gallery figcaption {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0.3rem 0.45rem;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border-top: 4px solid var(--accent);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-box p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .modal-points {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .modal-close {
+      padding: 0.55rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background-color: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      background-color: #ffffff;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .section-top {
+        padding: 2rem;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.35rem;
+      }
+    }
+
+    /* Tema gelap-cyan, selaras dengan beranda portofolio Aam Rudi Yanto */
+    :root {
+      --bg-page: #06111f; --bg-card: #0c1c2b; --primary: #102b40;
+      --primary-dark: #06111f; --accent: #20b8d3; --accent-hover: #67d8e9;
+      --text-main: #edf6ff; --text-muted: #a9b8c9; --border-soft: #263b4e;
+      --badge-bg: #102a38; --badge-text: #76d9e6;
+    }
+    body { background: radial-gradient(ellipse at 85% 5%, rgba(22,91,134,.2), transparent 38%), var(--bg-page); color:var(--text-main); }
+    .topbar { background:rgba(6,17,31,.92); border-bottom:1px solid var(--border-soft); box-shadow:0 8px 28px rgba(0,0,0,.2); backdrop-filter:blur(16px); }
+    .back-btn { background:#0c1c2b; border-color:#31485b; }
+    .section-top,.project-card { background:linear-gradient(145deg,#0d2030,#0a1927); border-color:#263b4e; box-shadow:0 14px 35px rgba(0,0,0,.18); }
+    .section-top { border-top:3px solid var(--accent); }
+    .filter-btn { background:#0c1c2b; border-color:#263b4e; color:#b9c8d8; }
+    .filter-btn:hover { border-color:#4cbfd1; color:#a7f0f5; }
+    .filter-btn.active,.detail-btn { background:linear-gradient(115deg,#1599bd,#3dc6d8); border-color:transparent; color:#041522; }
+    .project-card:hover { border-color:#32bcd0; box-shadow:0 18px 40px rgba(0,0,0,.3); }
+    .project-tag { background:#102a38; border-color:#245363; color:#7fe2ec; }
+    .project-code,.project-footer { color:#91a7bb; }
+    .project-meta { background:#081724; border-color:#263b4e; color:#a9b8c9; }
+    .project-meta strong { color:#e7f5ff; }
+    .project-footer { border-color:#263b4e; }
+    .gallery-thumb { background:#081724; border-color:#263b4e; }
+    .modal-backdrop { background:rgba(2,8,16,.82); backdrop-filter:blur(8px); }
+    .modal-box { background:#0c1c2b; border:1px solid #2a465a; color:#edf6ff; box-shadow:0 28px 90px rgba(0,0,0,.55); }
+    .modal-box p,.modal-points { color:#afc0d1; }
+    .modal-gallery figure { background:#081724; border-color:#263b4e; }
+    .modal-close { background:#13283a; color:#e9f7ff; border:1px solid #31495d; }
+    footer { background:#07131f; color:#8fa4b8; border-color:#1e3345; }
+    @media (max-width:640px) { main { margin:1rem auto; } .section-top,.project-card { border-radius:18px; } }
+
+    .img-placeholder{width:100%;aspect-ratio:16/10;border-radius:11px;border:1px dashed #345367;background:linear-gradient(145deg,#102333,#0a1926);color:#91a7b7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:.6rem;text-align:center;overflow:hidden}.placeholder-file{max-width:100%;font:700 .65rem ui-monospace,monospace;color:#7fd6df;overflow-wrap:anywhere}.placeholder-caption{font-size:.68rem;line-height:1.3;max-width:34ch}.modal-gallery .img-placeholder{aspect-ratio:16/10}
+
+    .topbar{position:sticky;top:0;z-index:30}
+    .project-nav{display:flex;align-items:center;gap:clamp(10px,1.8vw,22px)}
+    .project-nav a{font-size:.68rem;color:#a8bac8;text-decoration:none;white-space:nowrap;transition:color .2s}
+    .project-nav a:hover,.project-nav a[aria-current="page"]{color:#7be1e5}
+    .project-menu-toggle{display:none;width:40px;height:40px;border:1px solid #31485b;border-radius:12px;background:#0c1c2b;color:#eef7ff;place-items:center;cursor:pointer}
+    .project-menu-toggle svg{width:18px}
+    
+    @keyframes menuDrop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+    @media(max-width:800px){.project-nav{display:none}.project-menu-toggle{display:grid}.back-btn{font-size:.7rem;padding:.55rem .75rem}}
+    @media(max-width:520px){.site-brand{font-size:.62rem;letter-spacing:.08em}.site-brand-mark{width:32px;height:32px}.back-btn{display:none}.topbar-inner{justify-content:space-between}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms;transition-duration:.01ms}}
+
+    .project-nav a{font-size:.75rem}.project-menu-toggle{min-width:44px;min-height:44px}.filter-btn,.detail-btn,.modal-close,.back-btn{min-height:42px}
+
+    @keyframes projectIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .section-top,.project-card{animation:projectIn .42s ease both}
+    .project-card:nth-child(2){animation-delay:.04s}.project-card:nth-child(3){animation-delay:.08s}.project-card:nth-child(4){animation-delay:.12s}.project-card:nth-child(5){animation-delay:.16s}
+/* Detail visual premium + aksesibilitas */
+    body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.15;background-image:linear-gradient(rgba(118,167,191,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(118,167,191,.07) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+    body.modal-open{overflow:hidden}
+    main{max-width:1160px;margin:2rem auto 3rem;padding:0 1.25rem}
+    .topbar{background:rgba(6,17,31,.84);border-bottom:1px solid rgba(165,194,215,.15);backdrop-filter:blur(18px);padding:.65rem 1rem}
+    .topbar-inner{max-width:1160px;min-height:48px}
+    .site-brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#f1f7fb;font-size:.78rem;font-weight:850;letter-spacing:.12em;line-height:1.1}
+    .site-brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#7de5e4,#77aaff);color:#091522;font-size:11px;letter-spacing:0;box-shadow:0 8px 20px rgba(42,192,210,.14)}
+    .site-brand small{display:block;margin-top:4px;color:#8fa5b6;font-size:.55rem;letter-spacing:.16em}
+    .topbar-title{font-size:.68rem;letter-spacing:.16em;color:#8299ac}
+    .back-btn{padding:.62rem .95rem;border-radius:11px;background:#0c1c2b;border:1px solid #31485b;font-size:.78rem}
+    .back-btn:hover{background:#102839;border-color:#4ec6d2}
+    .section-top{position:relative;overflow:hidden;text-align:left;padding:2rem 2.1rem;border:1px solid #263b4e;border-radius:22px;margin-bottom:1rem}
+    .section-top:after{content:"TKJ";position:absolute;right:24px;top:4px;font-size:clamp(80px,15vw,160px);line-height:1;font-weight:950;letter-spacing:-.1em;color:rgba(119,225,229,.045);pointer-events:none}
+    .section-top h1{position:relative;z-index:1;font-size:clamp(1.7rem,4.4vw,2.6rem);letter-spacing:-.055em;line-height:1.1}
+    .section-top p{position:relative;z-index:1;max-width:70ch;font-size:.95rem}
+    .filter-group{position:relative;z-index:2;justify-content:flex-start;gap:.55rem;margin-top:1.25rem}
+    .filter-btn{padding:.55rem .9rem;border-radius:999px;font-size:.77rem;transition:transform .2s,border-color .2s,background .2s}
+    .filter-btn:hover{transform:translateY(-1px)}
+    .project-grid{gap:1rem}
+    .project-card{position:relative;overflow:hidden;min-height:100%;border-radius:19px;padding:1.3rem;transition:transform .24s,border-color .24s,box-shadow .24s}
+    .project-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#51c9d7,transparent);opacity:0;transition:opacity .2s}
+    .project-card:hover{transform:translateY(-5px);border-color:#34758a;box-shadow:0 22px 45px rgba(0,0,0,.3)}
+    .project-card:hover:before{opacity:1}
+    .project-card h2{font-size:1.12rem;letter-spacing:-.025em;line-height:1.25}
+    .project-card p{line-height:1.7;font-size:.88rem}
+    .project-tag{letter-spacing:.04em}
+    .project-meta{gap:.5rem;padding:.8rem .9rem;font-size:.77rem;line-height:1.55}
+    .project-footer{gap:10px;padding-top:.9rem}
+    .detail-btn{padding:.58rem 1rem;border-radius:10px;font-size:.78rem;font-weight:800;transition:transform .2s,filter .2s}
+    .detail-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .gallery-thumb{border-radius:11px}
+    .modal-box{max-width:680px;padding:clamp(1.2rem,4vw,2rem);border-radius:22px;border-top:0}
+    .modal-box h3{font-size:clamp(1.3rem,4vw,1.8rem);letter-spacing:-.04em}
+    .modal-points{padding:1rem 1.1rem;line-height:1.65}
+    .modal-close{padding:.7rem 1.15rem;border-radius:11px;font-weight:750}
+    footer{margin-top:2rem;padding:1.4rem 1rem;background:rgba(7,19,31,.5)}
+    :is(a,button):focus-visible{outline:2px solid #80e4e8;outline-offset:3px}
+    @media(min-width:1000px){.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:700px){main{margin:1.1rem auto 2.2rem;padding:0 .95rem}.topbar-inner{gap:.5rem}.site-brand{font-size:.68rem}.site-brand-mark{width:34px;height:34px}.topbar-title{display:none}.section-top{padding:1.45rem 1.2rem;border-radius:18px}.section-top:after{right:12px;top:12px}.filter-group{gap:.4rem}.filter-btn{font-size:.71rem;padding:.5rem .72rem}.project-grid{gap:.8rem}.project-card{padding:1.05rem}.modal-backdrop{padding:.65rem}.modal-box{max-height:92vh}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.section-top,.project-card{animation:none}*,*:before,*:after{transition-duration:.01ms;animation-duration:.01ms}}
+  
+/* Mobile dropdown: anchored to the full-width sticky header, opaque and single-column. */
+header,.header,.topbar{isolation:isolate;z-index:100}
+.mobile-nav,.project-mobile-nav{display:none;position:absolute;top:100%;left:0;right:0;width:100%;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:7px 16px 12px;background:#081522;opacity:1;backdrop-filter:none;border-top:1px solid #213849;border-bottom:1px solid #2a4053;box-shadow:0 16px 28px rgba(0,0,0,.38);z-index:101;flex-direction:column;gap:0}
+.mobile-nav.open,.project-mobile-nav.open{display:flex}
+.mobile-nav a,.project-mobile-nav a{display:block;width:100%;min-height:48px;padding:13px 12px;border-radius:0;border-bottom:1px solid rgba(151,181,202,.12);color:#d7e4ed;text-decoration:none;font-size:14px;line-height:1.5;font-weight:650;white-space:normal}
+.mobile-nav a:last-child,.project-mobile-nav a:last-child{border-bottom:0}
+.mobile-nav a:hover,.project-mobile-nav a:hover,.mobile-nav a:focus-visible,.project-mobile-nav a:focus-visible{background:#10283a;color:#8fe3e7}
+
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="site-brand" aria-label="Beranda Aam Rudi Yanto"><span class="site-brand-mark">AR</span><span>AAM RUDI YANTO<small>PORTOFOLIO · TKJ</small></span></a>
+      <nav class="project-nav" aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="tentang.html">Tentang</a><a href="laboratorium.html">Laboratorium</a><a href="project.html" aria-current="page">Proyek</a><a href="kontak.html">Kontak</a></nav>
+      <button class="project-menu-toggle" id="projectMenuToggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="projectMobileNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a href="index.html" class="back-btn">← Portal</a>
+    </div>
+    <nav class="project-mobile-nav" id="projectMobileNav" aria-label="Navigasi ponsel" aria-hidden="true"><a href="index.html">Beranda</a><a href="tentang.html">Tentang</a><a href="laboratorium.html">Laboratorium TKJ</a><a href="project.html">Proyek</a><a href="kontak.html">Kontak</a></nav>
+  </header>
+
+  <main>
+    <section class="section-top" aria-label="Daftar Praktikum">
+      <h1>Daftar Praktikum Yang Pernah Dikerjakan</h1>
+      <p>
+        Rincian praktik Teknik Komputer dan Jaringan yang telah dikerjakan, mencakup alat/media, langkah utama, dan hasil pengujian.
+      </p>
+      <div class="filter-group" role="group" aria-label="Filter kategori praktik">
+        <button type="button" class="filter-btn active" data-filter="semua" aria-pressed="true">Semua (5)</button>
+        <button type="button" class="filter-btn" data-filter="jaringan" aria-pressed="false">Jaringan (2)</button>
+        <button type="button" class="filter-btn" data-filter="windows" aria-pressed="false">Sistem Operasi (1)</button>
+        <button type="button" class="filter-btn" data-filter="perangkat" aria-pressed="false">Perangkat Keras (1)</button>
+        <button type="button" class="filter-btn" data-filter="fiber" aria-pressed="false">Fiber Optik (1)</button>
+      </div>
+    </section>
+
+    <section class="project-grid" aria-label="Kartu Project">
+      <article class="project-card" id="prk-01" data-category="jaringan">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Jaringan</span>
+            <span class="project-code">PRK-01</span>
+          </div>
+          <h2>Kabel Straight &amp; Cross UTP</h2>
+          <p>
+            Pembuatan kabel jaringan UTP dengan konektor RJ45 menggunakan standar pengkabelan T568A dan T568B untuk menghubungkan perangkat jaringan.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi Kabel Straight &amp; Cross UTP">
+            <img src="IMG_4cc34634-91cb-4fda-b5bf-2758788fd968.jpg" alt="Crimping konektor RJ45 pada kabel UTP" class="gallery-thumb" />
+            <img src="IMG_943d34fe-0347-4d88-a63e-2987edd23888.jpg" alt="Pengupasan dan pemotongan kabel UTP menggunakan tang crimping" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Alat &amp; Bahan:</strong> Kabel UTP Cat5e/Cat6, RJ45, tang crimping, LAN tester</li>
+            <li><strong>Hasil Uji:</strong> Seluruh pin 1–8 menyala berurutan dan terhubung normal</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Kabel Straight &amp; Cross UTP"
+            data-category="Jaringan"
+            data-desc="Praktik merakit kabel jaringan UTP menggunakan konektor RJ45 dengan urutan warna standar T568A dan T568B, kemudian menguji kualitas sambungan agar tidak terjadi open, short, atau salah urutan pin."
+            data-tools="Kabel UTP, konektor RJ45, tang crimping, cable stripper, LAN tester"
+            data-steps="Mengupas jaket kabel, menyusun urutan warna (straight untuk perangkat berbeda, cross untuk perangkat sejenis), melakukan crimping, lalu menguji dengan LAN tester."
+            data-result="Kabel lulus uji kontinuitas dengan seluruh jalur pin terdeteksi baik."
+            data-images='[{"src":"IMG_4cc34634-91cb-4fda-b5bf-2758788fd968.jpg","caption":"Crimping RJ45"},{"src":"IMG_943d34fe-0347-4d88-a63e-2987edd23888.jpg","caption":"Kupas &amp; Potong Kabel"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card" id="prk-02" data-category="jaringan">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Jaringan</span>
+            <span class="project-code">PRK-02</span>
+          </div>
+          <h2>Konfigurasi Dasar MikroTik</h2>
+          <p>
+            Pengaturan router MikroTik untuk mengelola IP address, pemberian IP otomatis via DHCP server, serta translasi alamat NAT ke jaringan lokal.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi MikroTik">
+            <img src="IMG_af030143-7191-4a64-a88b-54a0de0ae844.jpg" alt="Koneksi Winbox v3.38 ke MikroTik" class="gallery-thumb" />
+            <img src="1797396648296.jpg" alt="Daftar perangkat Neighbors di Winbox" class="gallery-thumb" />
+            <img src="IMG_c2b7a1e2-1488-47a2-8f60-a20844a31d4f.png" alt="Konfigurasi IP DHCP Client ether1" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Perangkat &amp; Tools:</strong> RouterBoard MikroTik, kabel LAN, Winbox</li>
+            <li><strong>Hasil Uji:</strong> Klien mendapatkan IP otomatis dan akses internet berjalan</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Konfigurasi Dasar MikroTik"
+            data-category="Jaringan"
+            data-desc="Praktik konfigurasi dasar router MikroTik agar jaringan lokal (LAN) dapat memperoleh IP secara otomatis dan meneruskan trafik ke jaringan internet melalui NAT."
+            data-tools="Router MikroTik, PC/Laptop konfigurasi, kabel UTP, aplikasi Winbox"
+            data-steps="Menghubungkan perangkat ke router, mengatur IP address interface, mengaktifkan DHCP client/server, menyetel firewall NAT masquerade, dan menguji koneksi klien."
+            data-result="Perangkat klien memperoleh alamat IP valid dan dapat melakukan ping serta akses internet."
+            data-images='[{"src":"IMG_af030143-7191-4a64-a88b-54a0de0ae844.jpg","caption":"Winbox v3.38"},{"src":"1797396648296.jpg","caption":"Neighbors &amp; IP"},{"src":"IMG_c2b7a1e2-1488-47a2-8f60-a20844a31d4f.png","caption":"DHCP Client ether1"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card" id="prk-03" data-category="windows">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Sistem Operasi</span>
+            <span class="project-code">PRK-03</span>
+          </div>
+          <h2>Install OS Windows</h2>
+          <p>
+            Instalasi sistem operasi Windows menggunakan bootable flashdisk, pengaturan partisi penyimpanan, serta instalasi driver dan aplikasi dasar.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi Install OS Windows">
+            <img src="IMG_0cab8f93-ee2d-48d3-9561-eaea6ad070e3.webp" alt="Layar awal Windows Setup pemilihan bahasa" class="gallery-thumb" />
+            <img src="windows-11-setup-process.webp" alt="Pengaturan bahasa dan keyboard Windows Setup" class="gallery-thumb" />
+            <img src="IMG_786ef295-685c-4d14-b60e-bccb97b27c54.png" alt="Pemilihan partisi drive pada Where do you want to install Windows" class="gallery-thumb" />
+            <img src="IMG_638e0636-45a5-42ad-b6a1-dc196833efef.jpg" alt="Tampilan awal instalasi Windows 7" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Media &amp; Tools:</strong> Flashdisk bootable OS Windows, ISO Windows, PC/Laptop</li>
+            <li><strong>Hasil Uji:</strong> Windows masuk desktop normal dan driver perangkat terpasang</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Install OS Windows"
+            data-category="Sistem Operasi"
+            data-desc="Praktik menginstal sistem operasi Windows pada komputer atau laptop mulai dari pengaturan boot BIOS/UEFI, manajemen partisi disk, hingga konfigurasi awal dan pemasangan driver."
+            data-tools="Flashdisk bootable Windows, file installer OS Windows, komputer/laptop praktik"
+            data-steps="Mengatur prioritas booting ke flashdisk di BIOS/UEFI, memilih bahasa dan partisi drive instalasi, menunggu proses penyalinan file, lalu mengatur akun pengguna serta menginstal driver."
+            data-result="OS Windows terinstal dengan baik, responsif, dan perangkat keras berfungsi normal."
+            data-images='[{"src":"IMG_0cab8f93-ee2d-48d3-9561-eaea6ad070e3.webp","caption":"Windows Setup"},{"src":"windows-11-setup-process.webp","caption":"Bahasa &amp; Keyboard"},{"src":"IMG_786ef295-685c-4d14-b60e-bccb97b27c54.png","caption":"Partisi &amp; Format"},{"src":"IMG_638e0636-45a5-42ad-b6a1-dc196833efef.jpg","caption":"Instalasi Windows 7"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card" id="prk-04" data-category="perangkat">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Perangkat Keras</span>
+            <span class="project-code">PRK-04</span>
+          </div>
+          <h2>Perakitan &amp; Perawatan PC</h2>
+          <p>
+            Pengenalan fungsi komponen utama PC, perakitan hardware secara terstruktur, pengecekan BIOS, serta pembersihan komponen berkala.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi Perakitan &amp; Perawatan PC">
+            <img src="IMG_c6e87eb4-e446-4dd3-8d8e-1fe611a839e1.jpg" alt="Pemasangan prosesor ke soket motherboard" class="gallery-thumb" />
+            <img src="IMG_77c8fcc5-5b19-4171-8a33-3b24efe003b4.jpg" alt="Posisi PSU, kipas pendingin, dan motherboard di dalam casing PC" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Komponen &amp; Alat:</strong> Motherboard, CPU, RAM, storage, PSU, obeng</li>
+            <li><strong>Hasil Uji:</strong> POST berhasil, komponen terdeteksi di BIOS, dan suhu terjaga</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Perakitan &amp; Perawatan PC"
+            data-category="Perangkat Keras"
+            data-desc="Praktik merakit unit komputer dari komponen dasar sekaligus melakukan perawatan preventif seperti pembersihan debu dan pengecekan pemasangan komponen agar awet."
+            data-tools="Motherboard, prosesor, RAM, penyimpanan, PSU, casing, obeng, kuas/blower"
+            data-steps="Memasang prosesor dan RAM ke motherboard, memasang unit ke casing, menyambungkan kabel daya dan data, lalu menyalakan untuk memeriksa BIOS."
+            data-result="Unit PC menyala normal tanpa bunyi/kode error dan perangkat terdeteksi seluruhnya."
+            data-images='[{"src":"IMG_c6e87eb4-e446-4dd3-8d8e-1fe611a839e1.jpg","caption":"Pasang Prosesor"},{"src":"IMG_77c8fcc5-5b19-4171-8a33-3b24efe003b4.jpg","caption":"Instalasi Casing &amp; PSU"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card" id="prk-05" data-category="fiber">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Fiber Optik</span>
+            <span class="project-code">PRK-05</span>
+          </div>
+          <h2>Penyambungan &amp; Pengukuran Fiber Optik</h2>
+          <p>
+            Pengupasan jaket kabel fiber optik, pemotongan ujung serat menggunakan cleaver, penyambungan/splicing, serta pengukuran daya optik.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi Penyambungan &amp; Pengukuran Fiber Optik">
+            <img src="IMG_ad2033cb-0141-4194-ab3a-fb1d54d260eb.jpg" alt="Penyambungan kabel fiber optik menggunakan fusion splicer" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Alat &amp; Bahan:</strong> Kabel fiber optik, stripper, cleaver, fusion splicer, OPM/VFL</li>
+            <li><strong>Hasil Uji:</strong> Cahaya/sinyal optik tembus dan redaman berada pada batas aman</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Penyambungan &amp; Pengukuran Fiber Optik"
+            data-category="Fiber Optik"
+            data-desc="Praktik penanganan media transmisi fiber optik dengan menjaga kebersihan inti serat kaca agar redaman sinyal tetap kecil dan transmisi data stabil."
+            data-tools="Kabel fiber optik, fiber stripper, cleaver, fusion splicer, protection sleeve, OPM / Visual Fault Locator (VFL)"
+            data-steps="Mengupas pelindung luar dan coating serat optik, memotong ujung serat dengan sudut presisi memakai cleaver, menyambung serat dengan fusion splicer lalu memasang protection sleeve, serta menguji menggunakan VFL atau Optical Power Meter (OPM)."
+            data-result="Sambungan fiber optik terpasang rapi dengan nilai redaman/daya optik yang terukur dan jalur sinyal optik berfungsi."
+            data-images='[{"src":"IMG_ad2033cb-0141-4194-ab3a-fb1d54d260eb.jpg","caption":"Fusion Splicer"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <span class="project-tag" id="modal-category">Kategori</span>
+      <h3 id="modal-title">Judul Praktik</h3>
+      <p id="modal-desc">Deskripsi praktik akan muncul di sini.</p>
+      <div class="modal-gallery" id="modal-gallery"></div>
+      <div class="modal-points">
+        <div><strong>Alat &amp; Bahan:</strong> <span id="modal-tools"></span></div>
+        <div><strong>Langkah Kerja:</strong> <span id="modal-steps"></span></div>
+        <div><strong>Hasil Praktik:</strong> <span id="modal-result"></span></div>
+      </div>
+      <button type="button" class="modal-close" id="close-modal">Tutup</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Aam Rudi Yanto. Semua hak cipta dilindungi.</p>
+  </footer>
+
+  <script>
+
+    const projectMenuToggle = document.getElementById("projectMenuToggle");
+    const projectMobileNav = document.getElementById("projectMobileNav");
+    function closeProjectNav() {
+      projectMobileNav.classList.remove("open");
+      projectMobileNav.setAttribute("aria-hidden", "true");
+      projectMenuToggle.setAttribute("aria-expanded", "false");
+      projectMenuToggle.setAttribute("aria-label", "Buka navigasi");
+    }
+    projectMenuToggle.addEventListener("click", () => {
+      const isOpen = !projectMobileNav.classList.contains("open");
+      projectMobileNav.classList.toggle("open", isOpen);
+      projectMobileNav.setAttribute("aria-hidden", String(!isOpen));
+      projectMenuToggle.setAttribute("aria-expanded", String(isOpen));
+      projectMenuToggle.setAttribute("aria-label", isOpen ? "Tutup navigasi" : "Buka navigasi");
+    });
+    projectMobileNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeProjectNav));
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeProjectNav(); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 800) closeProjectNav(); });
+    document.addEventListener("click", (event) => {
+      if (!projectMobileNav.contains(event.target) && !projectMenuToggle.contains(event.target)) closeProjectNav();
+    });
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+
+        const selected = btn.getAttribute("data-filter");
+        projectCards.forEach((card) => {
+          const category = card.getAttribute("data-category");
+          if (selected === "semua" || category === selected) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    const modal = document.getElementById("detail-modal");
+    const modalCategory = document.getElementById("modal-category");
+    const modalTitle = document.getElementById("modal-title");
+    const modalDesc = document.getElementById("modal-desc");
+    const modalGallery = document.getElementById("modal-gallery");
+    const modalTools = document.getElementById("modal-tools");
+    const modalSteps = document.getElementById("modal-steps");
+    const modalResult = document.getElementById("modal-result");
+    const closeModalBtn = document.getElementById("close-modal");
+
+    let modalTrigger = null;
+    function closeDetailModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (modalTrigger) modalTrigger.focus();
+    }
+    document.querySelectorAll(".detail-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modalTrigger = btn;
+        modalCategory.textContent = btn.getAttribute("data-category");
+        modalTitle.textContent = btn.getAttribute("data-title");
+        modalDesc.textContent = btn.getAttribute("data-desc");
+        modalTools.textContent = btn.getAttribute("data-tools");
+        modalSteps.textContent = btn.getAttribute("data-steps");
+        modalResult.textContent = btn.getAttribute("data-result");
+
+        modalGallery.innerHTML = "";
+        const rawImages = btn.getAttribute("data-images");
+        if (rawImages) {
+          try {
+            const images = JSON.parse(rawImages);
+            images.forEach((item) => {
+              const fig = document.createElement("figure");
+              const img = document.createElement("img");
+              img.src = item.src;
+              img.alt = item.caption || btn.getAttribute("data-title");
+              img.loading = "lazy";
+              img.addEventListener("error", () => showImageFallback(img));
+              const cap = document.createElement("figcaption");
+              cap.textContent = item.caption || "";
+              fig.appendChild(img);
+              if (item.caption) fig.appendChild(cap);
+              modalGallery.appendChild(fig);
+            });
+          } catch (e) {}
+        }
+
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        closeModalBtn.focus();
+      });
+    });
+
+    closeModalBtn.addEventListener("click", closeDetailModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeDetailModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeDetailModal(); });
+
+    function showImageFallback(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      const box = document.createElement("div");
+      box.className = "img-placeholder";
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", img.alt || "Foto praktik belum tersedia");
+      const name = document.createElement("span");
+      name.className = "placeholder-file";
+      name.textContent = img.getAttribute("src") || "Foto praktik";
+      const caption = document.createElement("span");
+      caption.className = "placeholder-caption";
+      caption.textContent = img.alt || "Foto praktik belum tersedia";
+      box.append(name, caption);
+      img.replaceWith(box);
+    }
+    document.querySelectorAll("img").forEach((img) => {
+      img.loading = "lazy";
+      img.addEventListener("error", () => showImageFallback(img));
+    });
+  </script>
+</body>
+</html>

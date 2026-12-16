@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Praktik TKJ - Aam Rudi Yanto</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      padding: 0.85rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+    }
+
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .back-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .back-btn:active {
+      transform: scale(0.98);
+    }
+
+    .topbar-title {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .section-top {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-top h1 {
+      font-size: clamp(1.2rem, 3.4vw, 1.5rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-top p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 56ch;
+      margin: 0 auto 1.15rem;
+    }
+
+    .filter-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background-color: #f8fafc;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.45rem;
+      box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+      border-color: #cbd5e1;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .project-code {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .project-card h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .project-meta {
+      list-style: none;
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .project-meta strong {
+      color: var(--text-main);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .detail-btn {
+      padding: 0.45rem 0.95rem;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .detail-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      height: auto;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background-color: #f8fafc;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      line-height: 1.25;
+      overflow: hidden;
+      display: block;
+    }
+
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-gallery figure {
+      margin: 0;
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .modal-gallery img {
+      width: 100%;
+      height: 86px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-gallery figcaption {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0.3rem 0.45rem;
+      text-align: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border-top: 4px solid var(--accent);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-box p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .modal-points {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .modal-close {
+      padding: 0.55rem 1.2rem;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background-color: var(--primary-dark);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      background-color: #ffffff;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .section-top {
+        padding: 2rem;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="menu.html" class="back-btn">&larr; Kembali</a>
+      <span class="topbar-title">Project TKJ</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-top" aria-label="Daftar Praktikum">
+      <h1>Daftar Praktikum Yang Pernah Dikerjakan</h1>
+      <p>
+        Rincian praktik Teknik Komputer dan Jaringan yang telah dikerjakan, mencakup alat/media, langkah utama, dan hasil pengujian.
+      </p>
+      <div class="filter-group" role="group" aria-label="Filter kategori praktik">
+        <button type="button" class="filter-btn active" data-filter="semua">Semua (5)</button>
+        <button type="button" class="filter-btn" data-filter="jaringan">Jaringan (2)</button>
+        <button type="button" class="filter-btn" data-filter="windows">Sistem Operasi (1)</button>
+        <button type="button" class="filter-btn" data-filter="perangkat">Perangkat Keras (1)</button>
+        <button type="button" class="filter-btn" data-filter="fiber">Fiber Optik (1)</button>
+      </div>
+    </section>
+
+    <section class="project-grid" aria-label="Kartu Project">
+      <article class="project-card" data-category="jaringan">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Jaringan</span>
+            <span class="project-code">PRK-01</span>
+          </div>
+          <h2>Kabel Straight &amp; Cross UTP</h2>
+          <p>
+            Pembuatan kabel jaringan UTP dengan konektor RJ45 menggunakan standar pengkabelan T568A dan T568B untuk menghubungkan perangkat jaringan.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi Kabel Straight &amp; Cross UTP">
+            <img src="IMG_4cc34634-91cb-4fda-b5bf-2758788fd968.jpg" alt="Crimping konektor RJ45 pada kabel UTP" class="gallery-thumb" />
+            <img src="IMG_943d34fe-0347-4d88-a63e-2987edd23888.jpg" alt="Pengupasan dan pemotongan kabel UTP menggunakan tang crimping" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Alat &amp; Bahan:</strong> Kabel UTP Cat5e/Cat6, RJ45, tang crimping, LAN tester</li>
+            <li><strong>Hasil Uji:</strong> Seluruh pin 1–8 menyala berurutan dan terhubung normal</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Kabel Straight &amp; Cross UTP"
+            data-category="Jaringan"
+            data-desc="Praktik merakit kabel jaringan UTP menggunakan konektor RJ45 dengan urutan warna standar T568A dan T568B, kemudian menguji kualitas sambungan agar tidak terjadi open, short, atau salah urutan pin."
+            data-tools="Kabel UTP, konektor RJ45, tang crimping, cable stripper, LAN tester"
+            data-steps="Mengupas jaket kabel, menyusun urutan warna (straight untuk perangkat berbeda, cross untuk perangkat sejenis), melakukan crimping, lalu menguji dengan LAN tester."
+            data-result="Kabel lulus uji kontinuitas dengan seluruh jalur pin terdeteksi baik."
+            data-images='[{"src":"IMG_4cc34634-91cb-4fda-b5bf-2758788fd968.jpg","caption":"Crimping RJ45"},{"src":"IMG_943d34fe-0347-4d88-a63e-2987edd23888.jpg","caption":"Kupas &amp; Potong Kabel"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="jaringan">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Jaringan</span>
+            <span class="project-code">PRK-02</span>
+          </div>
+          <h2>Konfigurasi Dasar MikroTik</h2>
+          <p>
+            Pengaturan router MikroTik untuk mengelola IP address, pemberian IP otomatis via DHCP server, serta translasi alamat NAT ke jaringan lokal.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi MikroTik">
+            <img src="IMG_af030143-7191-4a64-a88b-54a0de0ae844.jpg" alt="Koneksi Winbox v3.38 ke MikroTik" class="gallery-thumb" />
+            <img src="1797396648296.jpg" alt="Daftar perangkat Neighbors di Winbox" class="gallery-thumb" />
+            <img src="IMG_c2b7a1e2-1488-47a2-8f60-a20844a31d4f.png" alt="Konfigurasi IP DHCP Client ether1" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Perangkat &amp; Tools:</strong> RouterBoard MikroTik, kabel LAN, Winbox</li>
+            <li><strong>Hasil Uji:</strong> Klien mendapatkan IP otomatis dan akses internet berjalan</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Konfigurasi Dasar MikroTik"
+            data-category="Jaringan"
+            data-desc="Praktik konfigurasi dasar router MikroTik agar jaringan lokal (LAN) dapat memperoleh IP secara otomatis dan meneruskan trafik ke jaringan internet melalui NAT."
+            data-tools="Router MikroTik, PC/Laptop konfigurasi, kabel UTP, aplikasi Winbox"
+            data-steps="Menghubungkan perangkat ke router, mengatur IP address interface, mengaktifkan DHCP client/server, menyetel firewall NAT masquerade, dan menguji koneksi klien."
+            data-result="Perangkat klien memperoleh alamat IP valid dan dapat melakukan ping serta akses internet."
+            data-images='[{"src":"IMG_af030143-7191-4a64-a88b-54a0de0ae844.jpg","caption":"Winbox v3.38"},{"src":"1797396648296.jpg","caption":"Neighbors &amp; IP"},{"src":"IMG_c2b7a1e2-1488-47a2-8f60-a20844a31d4f.png","caption":"DHCP Client ether1"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="windows">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Sistem Operasi</span>
+            <span class="project-code">PRK-03</span>
+          </div>
+          <h2>Install OS Windows</h2>
+          <p>
+            Instalasi sistem operasi Windows menggunakan bootable flashdisk, pengaturan partisi penyimpanan, serta instalasi driver dan aplikasi dasar.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi Install OS Windows">
+            <img src="IMG_0cab8f93-ee2d-48d3-9561-eaea6ad070e3.webp" alt="Layar awal Windows Setup pemilihan bahasa" class="gallery-thumb" />
+            <img src="windows-11-setup-process.webp" alt="Pengaturan bahasa dan keyboard Windows Setup" class="gallery-thumb" />
+            <img src="IMG_786ef295-685c-4d14-b60e-bccb97b27c54.png" alt="Pemilihan partisi drive pada Where do you want to install Windows" class="gallery-thumb" />
+            <img src="IMG_638e0636-45a5-42ad-b6a1-dc196833efef.jpg" alt="Tampilan awal instalasi Windows 7" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Media &amp; Tools:</strong> Flashdisk bootable OS Windows, ISO Windows, PC/Laptop</li>
+            <li><strong>Hasil Uji:</strong> Windows masuk desktop normal dan driver perangkat terpasang</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Install OS Windows"
+            data-category="Sistem Operasi"
+            data-desc="Praktik menginstal sistem operasi Windows pada komputer atau laptop mulai dari pengaturan boot BIOS/UEFI, manajemen partisi disk, hingga konfigurasi awal dan pemasangan driver."
+            data-tools="Flashdisk bootable Windows, file installer OS Windows, komputer/laptop praktik"
+            data-steps="Mengatur prioritas booting ke flashdisk di BIOS/UEFI, memilih bahasa dan partisi drive instalasi, menunggu proses penyalinan file, lalu mengatur akun pengguna serta menginstal driver."
+            data-result="OS Windows terinstal dengan baik, responsif, dan perangkat keras berfungsi normal."
+            data-images='[{"src":"IMG_0cab8f93-ee2d-48d3-9561-eaea6ad070e3.webp","caption":"Windows Setup"},{"src":"windows-11-setup-process.webp","caption":"Bahasa &amp; Keyboard"},{"src":"IMG_786ef295-685c-4d14-b60e-bccb97b27c54.png","caption":"Partisi &amp; Format"},{"src":"IMG_638e0636-45a5-42ad-b6a1-dc196833efef.jpg","caption":"Instalasi Windows 7"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="perangkat">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Perangkat Keras</span>
+            <span class="project-code">PRK-04</span>
+          </div>
+          <h2>Perakitan &amp; Perawatan PC</h2>
+          <p>
+            Pengenalan fungsi komponen utama PC, perakitan hardware secara terstruktur, pengecekan BIOS, serta pembersihan komponen berkala.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi Perakitan &amp; Perawatan PC">
+            <img src="IMG_c6e87eb4-e446-4dd3-8d8e-1fe611a839e1.jpg" alt="Pemasangan prosesor ke soket motherboard" class="gallery-thumb" />
+            <img src="IMG_77c8fcc5-5b19-4171-8a33-3b24efe003b4.jpg" alt="Posisi PSU, kipas pendingin, dan motherboard di dalam casing PC" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Komponen &amp; Alat:</strong> Motherboard, CPU, RAM, storage, PSU, obeng</li>
+            <li><strong>Hasil Uji:</strong> POST berhasil, komponen terdeteksi di BIOS, dan suhu terjaga</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Perakitan &amp; Perawatan PC"
+            data-category="Perangkat Keras"
+            data-desc="Praktik merakit unit komputer dari komponen dasar sekaligus melakukan perawatan preventif seperti pembersihan debu dan pengecekan pemasangan komponen agar awet."
+            data-tools="Motherboard, prosesor, RAM, penyimpanan, PSU, casing, obeng, kuas/blower"
+            data-steps="Memasang prosesor dan RAM ke motherboard, memasang unit ke casing, menyambungkan kabel daya dan data, lalu menyalakan untuk memeriksa BIOS."
+            data-result="Unit PC menyala normal tanpa bunyi/kode error dan perangkat terdeteksi seluruhnya."
+            data-images='[{"src":"IMG_c6e87eb4-e446-4dd3-8d8e-1fe611a839e1.jpg","caption":"Pasang Prosesor"},{"src":"IMG_77c8fcc5-5b19-4171-8a33-3b24efe003b4.jpg","caption":"Instalasi Casing &amp; PSU"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="fiber">
+        <div>
+          <div class="project-header">
+            <span class="project-tag">Fiber Optik</span>
+            <span class="project-code">PRK-05</span>
+          </div>
+          <h2>Penyambungan &amp; Pengukuran Fiber Optik</h2>
+          <p>
+            Pengupasan jaket kabel fiber optik, pemotongan ujung serat menggunakan cleaver, penyambungan/splicing, serta pengukuran daya optik.
+          </p>
+          <div class="gallery-strip" aria-label="Dokumentasi Penyambungan &amp; Pengukuran Fiber Optik">
+            <img src="IMG_ad2033cb-0141-4194-ab3a-fb1d54d260eb.jpg" alt="Penyambungan kabel fiber optik menggunakan fusion splicer" class="gallery-thumb" />
+          </div>
+          <ul class="project-meta">
+            <li><strong>Alat &amp; Bahan:</strong> Kabel fiber optik, stripper, cleaver, fusion splicer, OPM/VFL</li>
+            <li><strong>Hasil Uji:</strong> Cahaya/sinyal optik tembus dan redaman berada pada batas aman</li>
+          </ul>
+        </div>
+        <div class="project-footer">
+          <span>Praktik TKJ</span>
+          <button
+            type="button"
+            class="detail-btn"
+            data-title="Penyambungan &amp; Pengukuran Fiber Optik"
+            data-category="Fiber Optik"
+            data-desc="Praktik penanganan media transmisi fiber optik dengan menjaga kebersihan inti serat kaca agar redaman sinyal tetap kecil dan transmisi data stabil."
+            data-tools="Kabel fiber optik, fiber stripper, cleaver, fusion splicer, protection sleeve, OPM / Visual Fault Locator (VFL)"
+            data-steps="Mengupas pelindung luar dan coating serat optik, memotong ujung serat dengan sudut presisi memakai cleaver, menyambung serat dengan fusion splicer lalu memasang protection sleeve, serta menguji menggunakan VFL atau Optical Power Meter (OPM)."
+            data-result="Sambungan fiber optik terpasang rapi dengan nilai redaman/daya optik yang terukur dan jalur sinyal optik berfungsi."
+            data-images='[{"src":"IMG_ad2033cb-0141-4194-ab3a-fb1d54d260eb.jpg","caption":"Fusion Splicer"}]'
+          >
+            Detail
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <span class="project-tag" id="modal-category">Kategori</span>
+      <h3 id="modal-title">Judul Praktik</h3>
+      <p id="modal-desc">Deskripsi praktik akan muncul di sini.</p>
+      <div class="modal-gallery" id="modal-gallery"></div>
+      <div class="modal-points">
+        <div><strong>Alat &amp; Bahan:</strong> <span id="modal-tools"></span></div>
+        <div><strong>Langkah Kerja:</strong> <span id="modal-steps"></span></div>
+        <div><strong>Hasil Praktik:</strong> <span id="modal-result"></span></div>
+      </div>
+      <button type="button" class="modal-close" id="close-modal">Tutup</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Aam Rudi Yanto. Semua hak cipta dilindungi.</p>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const selected = btn.getAttribute("data-filter");
+        projectCards.forEach((card) => {
+          const category = card.getAttribute("data-category");
+          if (selected === "semua" || category === selected) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    const modal = document.getElementById("detail-modal");
+    const modalCategory = document.getElementById("modal-category");
+    const modalTitle = document.getElementById("modal-title");
+    const modalDesc = document.getElementById("modal-desc");
+    const modalGallery = document.getElementById("modal-gallery");
+    const modalTools = document.getElementById("modal-tools");
+    const modalSteps = document.getElementById("modal-steps");
+    const modalResult = document.getElementById("modal-result");
+    const closeModalBtn = document.getElementById("close-modal");
+
+    document.querySelectorAll(".detail-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modalCategory.textContent = btn.getAttribute("data-category");
+        modalTitle.textContent = btn.getAttribute("data-title");
+        modalDesc.textContent = btn.getAttribute("data-desc");
+        modalTools.textContent = btn.getAttribute("data-tools");
+        modalSteps.textContent = btn.getAttribute("data-steps");
+        modalResult.textContent = btn.getAttribute("data-result");
+
+        modalGallery.innerHTML = "";
+        const rawImages = btn.getAttribute("data-images");
+        if (rawImages) {
+          try {
+            const images = JSON.parse(rawImages);
+            images.forEach((item) => {
+              const fig = document.createElement("figure");
+              const img = document.createElement("img");
+              img.src = item.src;
+              img.alt = item.caption || btn.getAttribute("data-title");
+              const cap = document.createElement("figcaption");
+              cap.textContent = item.caption || "";
+              fig.appendChild(img);
+              if (item.caption) fig.appendChild(cap);
+              modalGallery.appendChild(fig);
+            });
+          } catch (e) {}
+        }
+
+        modal.classList.add("open");
+      });
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      modal.classList.remove("open");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+      }
+    });
+
+    document.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = "1";
+        const box = document.createElement("div");
+        box.className = "img-placeholder";
+        box.style.cssText = [
+          "width: 100%",
+          "aspect-ratio: 16 / 10",
+          "border-radius: 8px",
+          "border: 1px dashed #cbd5e1",
+          "background-color: #f8fafc",
+          "color: #475569",
+          "display: flex",
+          "flex-direction: column",
+          "align-items: center",
+          "justify-content: center",
+          "padding: 0.45rem",
+          "text-align: center",
+          "gap: 0.2rem",
+          "overflow: hidden"
+        ].join(";");
+        const label = img.getAttribute("alt") || "Gambar belum masuk";
+        const fname = img.getAttribute("src") || "";
+        box.innerHTML = `<span style="font-size:0.74rem;font-weight:700;color:#1e3a8a;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${fname}</span><span style="font-size:0.68rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${label}</span>`;
+        img.replaceWith(box);
+      });
+    });
+  </script>
+</body>
+</html>

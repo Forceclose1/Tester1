@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak - Aam Rudi Yanto</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: clamp(0.92rem, 2.5vw, 1rem);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    nav {
+      background-color: var(--primary-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.3rem 0.5rem;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      border-bottom-color: #93c5fd;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 640px;
+      margin: 1.75rem auto;
+      padding: 0 1rem;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.09);
+      text-align: center;
+    }
+
+    .avatar-wrapper {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), #93c5fd);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background-color: #dbeafe;
+      display: block;
+    }
+
+    .student-name {
+      font-size: clamp(1.25rem, 3.5vw, 1.55rem);
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+
+    .school-name {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .major-badge {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border-soft);
+      margin: 1.5rem 0;
+    }
+
+    .school-history-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-top: 1rem;
+      text-align: left;
+    }
+
+    .school-history-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.7rem;
+    }
+
+    .school-history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .school-history-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .school-history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .school-level {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--badge-text);
+      background-color: var(--badge-bg);
+      border: 1px solid #bfdbfe;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .school-year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .school-history-name {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .location-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      text-align: left;
+    }
+
+    .location-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .location-text {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .social-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin-top: 1rem;
+      text-align: left;
+    }
+
+    .social-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .social-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.95rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .social-link-btn:hover {
+      border-color: var(--accent);
+      background-color: #eff6ff;
+      color: var(--primary);
+    }
+
+    .social-link-btn:active {
+      transform: scale(0.99);
+    }
+
+    .social-link-action {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-soft);
+      background-color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      header {
+        padding: 2.4rem 1.5rem;
+      }
+
+      main {
+        margin: 2.25rem auto;
+      }
+
+      .profile-card {
+        padding: 2.25rem 2rem;
+      }
+
+      .social-links {
+        flex-direction: row;
+      }
+
+      .social-link-btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>KONTAK PROFIL</h1>
+      <p>Informasi identitas, pendidikan, dan lokasi tempat tinggal</p>
+    </div>
+  </header>
+
+  <nav aria-label="Navigasi halaman">
+    <a href="menu.html">Tentang</a>
+    <a href="kontak.html" class="active" aria-current="page">Kontak</a>
+  </nav>
+
+  <main>
+    <section class="profile-card" aria-label="Profil Kontak">
+      <div class="avatar-wrapper">
+        <img
+          id="foto-profil"
+          src="foto-profil.jpg"
+          alt="Foto Profil Aam Rudi Yanto"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%23dbeafe%22/><circle cx=%22100%22 cy=%2276%22 r=%2236%22 fill=%22%232563eb%22/><path d=%22M36 174c0-35 28-56 64-56s64 21 64 56%22 fill=%22%232563eb%22/></svg>';"
+        />
+      </div>
+
+      <h2 class="student-name">Aam Rudi Yanto</h2>
+      <p class="school-name">SMK NEGERI 1 BRONDONG</p>
+      <span class="major-badge">Jurusan TKJ</span>
+
+      <hr class="divider" />
+
+      <div class="location-box">
+        <div class="location-label">Lokasi Tempat Tinggal</div>
+        <p class="location-text">Brondong, Kabupaten Lamongan, Jawa Timur</p>
+      </div>
+
+      <div class="school-history-box">
+        <div class="school-history-label">Riwayat Sekolah (TK – SMK)</div>
+        <ul class="school-history-list">
+          <li class="school-history-item">
+            <div class="school-history-top">
+              <span class="school-level">TK</span>
+              <span class="school-year">2013–2015</span>
+            </div>
+            <div class="school-history-name">TK DHARMA WANITA</div>
+          </li>
+          <li class="school-history-item">
+            <div class="school-history-top">
+              <span class="school-level">SD</span>
+              <span class="school-year">2015–2021</span>
+            </div>
+            <div class="school-history-name">SD NEGERI BRONDONG 7</div>
+          </li>
+          <li class="school-history-item">
+            <div class="school-history-top">
+              <span class="school-level">SMP</span>
+              <span class="school-year">2021–2024</span>
+            </div>
+            <div class="school-history-name">SMP NEGERI 1 BRONDONG</div>
+          </li>
+          <li class="school-history-item">
+            <div class="school-history-top">
+              <span class="school-level">SMK</span>
+              <span class="school-year">2024–2027</span>
+            </div>
+            <div class="school-history-name">SMK NEGERI 1 BRONDONG</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="social-box">
+        <div class="social-label">Media Sosial</div>
+        <div class="social-links">
+          <a
+            href="https://youtube.com/@aamrudianto3916?si=Thu9q5LyDQTLiceK"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link-btn"
+          >
+            <span>YouTube</span>
+            <span class="social-link-action">Kunjungi &rarr;</span>
+          </a>
+          <a
+            href="https://www.instagram.com/aam.rudi.yanto?dmpr=bmFnMXQwazNwanJ3"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link-btn"
+          >
+            <span>Instagram</span>
+            <span class="social-link-action">Kunjungi &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Aam Rudi Yanto. Semua hak cipta dilindungi.</p>
+  </footer>
+</body>
+</html>
